@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Precious Gudiya❤️💛</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <audio id="bgMusic" loop>
+  <source src="love.mp3" type="audio/mpeg">
+</audio>
+
+
+  <div class="container" id="app"></div>
+
+<script>
+  const music = document.getElementById("bgMusic");
+  let musicStarted = false;
+
+  function playMusic() {
+    if (!musicStarted) {
+      music.play().catch(() => {});
+      musicStarted = true;
+    }
+  }
+</script>
+
+
+
+<script async src="https://tenor.com/embed.js"></script>
+
+  <script>
+  const app = document.getElementById("app");
+
+  function loadTenor(postId, ratio = "1") {
+    return `
+      <div class="tenor-gif-embed"
+        data-postid="${postId}"
+        data-share-method="host"
+        data-aspect-ratio="${ratio}"
+        data-width="100%">
+      </div>
+    `;
+  }
+
+  function loadTenorScript() {
+    const oldScript = document.getElementById("tenor-script");
+    if (oldScript) oldScript.remove();
+
+    const script = document.createElement("script");
+    script.src = "https://tenor.com/embed.js";
+    script.async = true;
+    script.id = "tenor-script";
+    document.body.appendChild(script);
+  }
+
+  function render(html) {
+    app.innerHTML = html;
+    loadTenorScript(); // ✅ THIS is the magic
+  }
+
+  function screenMain() {
+    render(`
+      ${loadTenor("22885016", "1.04918")}
+      <h1>Do you love me? 🤗</h1>
+      <p>For My Favourite Person Ankita Only...❤️</p>
+      <div class="btn">
+        <a href="#" onclick="screenYes();return false;">Yes</a>
+        <a href="#" onclick="screenNo1();return false;">No</a>
+      </div>
+    `);
+  }
+
+  function screenNo1() {
+    render(`
+      ${loadTenor("22050818")}
+      <h1>Please think again! 🙄</h1>
+      <p>Oyee...Cutie itni jaldi na matt bolo😥</p>
+      <div class="btn">
+        <a href="#" onclick="screenYes();return false;">Yes</a>
+        <a href="#" onclick="screenNo2();return false;">No</a>
+      </div>
+    `);
+  }
+
+  function screenNo2() {
+    render(`
+      ${loadTenor("15195810")}
+      <h1>Ek aur baar Soch lo! 😣</h1>
+      <p>kyu aisa kar rahi ho Plzzz Man jao😣</p>
+      <div class="btn">
+        <a href="#" onclick="screenYes();return false;">Yes</a>
+        <a href="#" onclick="screenNo3();return false;">No</a>
+      </div>
+    `);
+  }
+
+  function screenNo3() {
+    render(`
+      ${loadTenor("15974530976611222074", "1.26923")}
+      <h1>Baby Man jao na! Kitna bhav khaogi 😭</h1>
+      <p>bhut glt baat hai yrr😭</p>
+      <div class="btn">
+        <a href="#" onclick="screenYes();return false;">Yes</a>
+        <a href="#" onclick="moveNo(this);return false;">No</a>
+      </div>
+    `);
+  }
+
+  function moveNo(btn) {
+    btn.style.position = "absolute";
+    btn.style.top = Math.random() * 80 + "%";
+    btn.style.left = Math.random() * 80 + "%";
+  }
+
+  function screenYes() {
+    playMusic();
+    render(`
+      ${loadTenor("253027946666209433", "1.37853")}
+      <h1>I knew it! You Love me a lot 😘</h1>
+      <p>Love You So Much Cuite....❤️🥺</p>
+      <p>If possible, 
+      give my feelings a small chance… I promise I’ll never hurt you. 🥺💖🥺<p>
+    `);
+  }
+
+  // 🚀 Start SPA
+  screenMain();
+</script>
+
+</body>
+</html>
